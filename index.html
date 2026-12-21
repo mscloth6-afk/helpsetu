@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HelpSetu - free everyday online calculators and digital tools.">
+<meta name="theme-color" content="#2457d6">
+<title>HelpSetu – Your Daily Digital Help</title>
+<style>
+:root{--blue:#2457d6;--purple:#7357d8;--ink:#17233d;--muted:#68758c;--bg:#f5f7fc;--card:#fff;--line:#e7ebf3}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1100px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:21px;color:var(--ink);text-decoration:none}
+.logo{height:36px;width:36px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;display:grid;place-items:center}
+nav{display:flex;gap:18px;align-items:center}nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:650}
+button,.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+.wrap{max-width:1100px;margin:auto;padding:26px 18px}
+.hero{background:linear-gradient(120deg,#eaf1ff,#f2edff);border:1px solid #dfe7ff;border-radius:25px;padding:30px 25px}
+.eyebrow{color:var(--blue);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1.2px}
+h1{font-size:clamp(29px,6vw,48px);line-height:1.12;margin:10px 0;color:#142957;max-width:650px}
+.sub{color:#52627f;line-height:1.6;max-width:600px}
+.search{margin-top:20px;display:flex;background:white;border:1px solid #dfe5f0;border-radius:14px;padding:5px;max-width:620px}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:11px;font-size:15px;background:transparent}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:30px 0 14px}
+h2{font-size:22px;margin:0}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 20px #233b6410}
+.tool-icon{width:42px;height:42px;display:grid;place-items:center;background:#edf2ff;color:var(--blue);border-radius:13px;font-size:21px;margin-bottom:12px}
+.card h3{font-size:16px;margin:0 0 6px}.card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 14px}
+.card button{width:100%;background:#eef3ff;color:var(--blue)}
+.panel{margin-top:22px;display:none}.panel.active{display:block}
+.panel-inner{background:white;border:1px solid var(--line);border-radius:20px;padding:20px}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.close{background:#f0f2f7;color:#43516a;padding:8px 12px}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+label{font-size:13px;color:#526078;font-weight:650;display:block}
+input,select{width:100%;margin-top:6px;border:1px solid #dce2ed;border-radius:11px;padding:12px;font:inherit;background:white;color:var(--ink)}
+.result{background:#eef4ff;border:1px solid #dce8ff;padding:14px;border-radius:12px;margin-top:13px;color:#183c89;font-weight:750;min-height:48px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+footer{margin-top:35px;padding:25px 18px;background:#17233d;color:#d9e1f2;text-align:center;font-size:13px}
+footer a{color:#fff}
+.hidden{display:none!important}
+@media(max-width:700px){nav{gap:10px}nav a{font-size:12px}.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:23px 18px}.fields{grid-template-columns:1fr}}
+@media(max-width:420px){nav a:nth-child(2){display:none}.grid{gap:10px}.card{padding:14px}.card h3{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="brand" href="#"><span class="logo">H</span>HelpSetu</a>
+<nav><a href="#tools">Tools</a><a href="#about">About</a><a href="#contact">Contact</a><button id="langBtn" class="close" type="button">हिंदी</button></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow" id="eyebrow">Simple tools. Everyday solutions.</div>
+<h1 id="headline">How can we help you today?</h1>
+<p class="sub" id="tagline">Your daily digital help, all in one place. Use free tools directly on your phone.</p>
+<div class="search"><input id="search" placeholder="Search calculators and tools..." aria-label="Search tools"><button id="searchBtn">Search</button></div>
+</section>
+<div class="section-head" id="tools"><div><h2 id="toolsTitle">Popular tools</h2><div class="muted" id="toolsSub">Free, quick and easy to use</div></div><span class="muted" id="toolCount">6 tools</span></div>
+<section class="grid" id="toolGrid">
+<article class="card" data-key="percentage percent calculator"><div class="tool-icon">％</div><h3>Percentage Calculator</h3><p>Find what percentage one number is of another.</p><button onclick="openTool('percentage')">Open tool</button></article>
+<article class="card" data-key="age date birthday calculator"><div class="tool-icon">🎂</div><h3>Age Calculator</h3><p>Calculate age from your date of birth.</p><button onclick="openTool('age')">Open tool</button></article>
+<article class="card" data-key="emi loan monthly payment calculator"><div class="tool-icon">₹</div><h3>EMI Calculator</h3><p>Estimate monthly loan payments.</p><button onclick="openTool('emi')">Open tool</button></article>
+<article class="card" data-key="gst tax calculator"><div class="tool-icon">🧾</div><h3>GST Calculator</h3><p>Calculate GST amount and total price.</p><button onclick="openTool('gst')">Open tool</button></article>
+<article class="card" data-key="word counter text count"><div class="tool-icon">✍️</div><h3>Word Counter</h3><p>Count words and characters in your text.</p><button onclick="openTool('words')">Open tool</button></article>
+<article class="card" data-key="pdf image document tools"><div class="tool-icon">📄</div><h3>Document Help</h3><p>Learn about safe PDF and image tools.</p><button onclick="openTool('docs')">Open tool</button></article>
+</section>
+<section class="panel" id="panel"><div class="panel-inner">
+<div class="panel-top"><h2 id="panelTitle">Tool</h2><button class="close" onclick="closeTool()">Close</button></div>
+<div id="panelBody"></div>
+</div></section>
+<section id="about" class="section-head"><div><h2>About HelpSetu</h2><p class="muted">A simple place for useful everyday digital tools.</p></div></section>
+<div class="card"><p>HelpSetu is an independent project. Our calculators provide estimates and general information. Always verify important financial, tax, education and government information with the relevant official source.</p></div>
+<section id="contact" class="section-head"><div><h2>Contact & feedback</h2><p class="muted">Have a suggestion? Help us improve.</p><p class="muted">Email: <a href="mailto:hello.helpsetu@example.com">hello.helpsetu@example.com</a> (replace this placeholder with your real email before launch).</p></div></section>
+</main>
+<footer>© <span id="year"></span> HelpSetu · Independent free tools project<br>Privacy-friendly: calculator inputs are processed in your browser.</footer>
+<script>
+const panel=document.getElementById('panel'), body=document.getElementById('panelBody'), title=document.getElementById('panelTitle');
+const field=(id,label,type='number',placeholder='Enter value')=>`<label>${label}<input id="${id}" type="${type}" placeholder="${placeholder}" ${type==='number'?'step="any"':''}></label>`;
+function show(html){body.innerHTML=html;panel.classList.add('active');panel.scrollIntoView({behavior:'smooth',block:'start'});}
+function openTool(name){
+const tools={
+percentage:['Percentage Calculator',`${field('part','Value')}${field('total','Total value')}<button onclick="calcPercent()">Calculate</button><div class="result" id="out">Your result will appear here.</div>`],
+age:['Age Calculator',`${field('dob','Date of birth','date')}<button onclick="calcAge()">Calculate age</button><div class="result" id="out">Your age will appear here.</div>`],
+emi:['EMI Calculator',`${field('principal','Loan amount (₹)')}${field('rate','Annual interest rate (%)')}${field('months','Loan duration (months)')}<button onclick="calcEmi()">Calculate EMI</button><div class="result" id="out">Your estimated EMI will appear here.</div><p class="note">Estimate only. Actual lender charges and terms may differ.</p>`],
+gst:['GST Calculator',`${field('amount','Base amount (₹)') }<label>GST rate<select id="gstRate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></label><button onclick="calcGst()">Calculate GST</button><div class="result" id="out">Your result will appear here.</div>`],
+words:['Word Counter',`<label>Your text<textarea id="wordsText" rows="6" placeholder="Type or paste your text here..." style="width:100%;margin-top:7px;border:1px solid #dce2ed;border-radius:11px;padding:12px;font:inherit"></textarea></label><div class="result" id="out">Words: 0 · Characters: 0</div>`],
+docs:['Document Help',`<p>For PDF merge, conversion and compression, use a trusted tool and check its privacy policy before uploading personal documents.</p><p><b>Safety tip:</b> Avoid uploading identity documents, bank statements or private certificates to unknown websites.</p><p>More browser-based document tools can be added in a future version.</p>`]
+};
+title.textContent=tools[name][0];show(tools[name][1]);
+if(name==='words'){document.getElementById('wordsText').addEventListener('input',e=>{let t=e.target.value.trim();document.getElementById('out').textContent='Words: '+(t?t.split(/\s+/).length:0)+' · Characters: '+e.target.value.length;});}
+}
+function closeTool(){panel.classList.remove('active');}
+function val(id){return Number(document.getElementById(id).value)}
+function calcPercent(){let a=val('part'),b=val('total');document.getElementById('out').textContent=b?`${(a/b*100).toFixed(2)}%`:'Please enter a non-zero total.'}
+function calcAge(){let d=new Date(document.getElementById('dob').value);if(isNaN(d)){document.getElementById('out').textContent='Please select your date of birth.';return}let now=new Date();if(d>now){document.getElementById('out').textContent='Date of birth cannot be in the future.';return}let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}document.getElementById('out').textContent=`${y} years, ${m} months, ${day} days`}
+function calcEmi(){let p=val('principal'),annual=val('rate'),n=val('months');if(p<=0||annual<0||n<=0){document.getElementById('out').textContent='Enter valid positive loan amount and duration.';return}let r=annual/1200,emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);document.getElementById('out').textContent=`Estimated monthly EMI: ₹${emi.toFixed(2)}`}
+function calcGst(){let a=val('amount'),r=val('gstRate');if(a<0){document.getElementById('out').textContent='Enter a valid amount.';return}let tax=a*r/100;document.getElementById('out').textContent=`GST: ₹${tax.toFixed(2)} · Total: ₹${(a+tax).toFixed(2)}`}
+function searchTools(){let q=document.getElementById('search').value.toLowerCase().trim(),cards=[...document.querySelectorAll('.card[data-key]')];let count=0;cards.forEach(c=>{let ok=!q||c.dataset.key.includes(q)||c.innerText.toLowerCase().includes(q);c.classList.toggle('hidden',!ok);if(ok)count++});document.getElementById('toolCount').textContent=count+' tools';}
+document.getElementById('searchBtn').addEventListener('click',searchTools);
+document.getElementById('search').addEventListener('input',searchTools);
+document.getElementById('year').textContent=new Date().getFullYear();
+let hindi=false;
+document.getElementById('langBtn').addEventListener('click',()=>{hindi=!hindi;document.getElementById('langBtn').textContent=hindi?'English':'हिंदी';document.getElementById('headline').textContent=hindi?'आज हम आपकी कैसे मदद कर सकते हैं?':'How can we help you today?';document.getElementById('tagline').textContent=hindi?'आपकी रोज़मर्रा की डिजिटल मदद, एक ही जगह।':'Your daily digital help, all in one place. Use free tools directly on your phone.';document.getElementById('search').placeholder=hindi?'टूल खोजें...':'Search calculators and tools...';});
+</script>
+</body></html>
