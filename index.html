@@ -60,6 +60,20 @@ footer a{color:#fff;margin:0 7px}.about{margin-top:28px}.aboutbox{background:whi
 </section>
 <div class="section-head" id="tools"><div><h2 id="toolsTitle">Useful tools</h2><div class="muted" id="toolsSub">Free, quick and easy to use</div></div><span class="muted" id="toolCount">20 tools</span></div>
 <section class="grid" id="toolGrid"></section>
+
+<section class="about" id="student-hub">
+  <div class="section-head">
+    <div><h2>Student Help Hub</h2><div class="muted">Simple study tools for students</div></div>
+    <span class="muted">Free tools</span>
+  </div>
+  <div class="grid">
+    <article class="card"><div class="ico">🎓</div><h3>Marks Percentage</h3><p>Calculate total marks and percentage across subjects.</p><button onclick="openStudentTool('marks')">Open tool</button></article>
+    <article class="card"><div class="ico">📅</div><h3>Attendance Calculator</h3><p>Check your current attendance and classes needed to reach a target.</p><button onclick="openStudentTool('attendance')">Open tool</button></article>
+    <article class="card"><div class="ico">📚</div><h3>Study Planner</h3><p>Create a simple study session plan for today.</p><button onclick="openStudentTool('planner')">Open tool</button></article>
+    <article class="card"><div class="ico">📝</div><h3>Scholarship Checklist</h3><p>Prepare a general checklist before applying for a scholarship.</p><button onclick="openStudentTool('scholarship')">Open tool</button></article>
+  </div>
+</section>
+
 <section class="panel" id="panel"><div class="panel-inner"><div class="panel-top"><h2 id="panelTitle">Tool</h2><button class="close" onclick="closeTool()" id="closeBtn">Close</button></div><div id="panelBody"></div></div></section>
 <section class="about" id="about"><div class="section-head"><div><h2 id="aboutTitle">About HelpSetu</h2><div class="muted" id="aboutSub">Everyday digital help, made simple.</div></div></div><div class="aboutbox" id="aboutText">HelpSetu is an independent project offering free browser-based tools. We aim to make common calculations and simple digital tasks easier. We are not a government website and do not provide official legal, tax, financial or employment advice.</div></section>
 <section class="about" id="contact"><div class="section-head"><div><h2 id="contactTitle">Contact & feedback</h2><div class="muted" id="contactSub">We welcome suggestions and bug reports.</div></div></div><div class="aboutbox">Contact email: <b>Replace this line with an email address you control before launch.</b><p class="note">Do not send passwords, OTPs, identity documents or sensitive personal information.</p></div></section>
@@ -134,7 +148,7 @@ case'gst':v=a*num('r')/100;show('GST: ₹'+v.toFixed(2)+' · Total: ₹'+(a+v).t
 case'discount':if(a<0||b<0||b>100){show('Enter a valid price and discount from 0 to 100%.');break}show('Discount: ₹'+(a*b/100).toFixed(2)+' · Sale price: ₹'+(a-a*b/100).toFixed(2));break;
 case'simple':if(p<0||r<0||n<0){show('Enter non-negative values.');break}v=p*r*n/100;show('Interest: '+v.toFixed(2)+' · Total: '+(p+v).toFixed(2));break;
 case'compound':{let k=num('k');if(p<0||r<0||n<0||k<=0){show('Enter valid non-negative values and compounding periods.');break}v=p*Math.pow(1+r/100/k,k*n);show('Final amount: '+v.toFixed(2)+' · Interest: '+(v-p).toFixed(2));break}
-case'average':{let raw=document.getElementById('txt').value.split(',').map(x=>x.trim()).filter(x=>x!=='');let arr=raw.map(Number).filter(x=>Number.isFinite(x));show(arr.length?'Average: '+(arr.reduce((x,y)=>x+y,0)/arr.length).toFixed(2):'Enter comma-separated numbers.');break}
+case'average':{let arr=document.getElementById('txt').value.split(',').map(x=>Number(x.trim())).filter(x=>x.trim()!==''&&!Number.isNaN(x));show(arr.length?'Average: '+(arr.reduce((x,y)=>x+y,0)/arr.length).toFixed(2):'Enter comma-separated numbers.');break}
 case'temperature':{let c=num('a'),from=document.getElementById('from').value,to=document.getElementById('to').value;let base=from==='c'?c:from==='f'?(c-32)*5/9:c-273.15;let ans=to==='c'?base:to==='f'?base*9/5+32:base+273.15;show(ans.toFixed(2)+' °'+to.toUpperCase());break}
 case'length':{let factor={m:1,km:1000,cm:.01,mi:1609.344,ft:.3048};show((a*factor[document.getElementById('from').value]/factor[document.getElementById('to').value]).toFixed(4)+' '+document.getElementById('to').value);break}
 case'weight':{let factor={kg:1,g:.001,lb:.45359237};show((a*factor[document.getElementById('from').value]/factor[document.getElementById('to').value]).toFixed(4)+' '+document.getElementById('to').value);break}
@@ -147,6 +161,49 @@ case'split':if(a<0||n<=0){show('Enter a valid bill and number of people.');break
 case'ratio':{let x=Math.round(a),y=Math.round(b);if(x<=0||y<=0||x!==a||y!==b){show('Enter two positive whole numbers.');break}let gcd=(u,v)=>v?gcd(v,u%v):u;let g=gcd(x,y);show('Simplified ratio: '+x/g+':'+y/g);break}
 case'case':{let t=document.getElementById('txt').value,mode=document.getElementById('mode').value;show(mode==='upper'?t.toUpperCase():mode==='lower'?t.toLowerCase():t.toLowerCase().replace(/\b\w/g,x=>x.toUpperCase()));break}
 }}
+
+function openStudentTool(id){
+ let title='',body='';
+ if(id==='marks'){
+  title='Marks Percentage';
+  body=`<div class="fields">${f('sm','Marks obtained')}${f('st','Total possible marks')}</div><button onclick="studentRun('marks')">Calculate</button><div class="result" id="studentOut">Your result will appear here.</div>`;
+ } else if(id==='attendance'){
+  title='Attendance Calculator';
+  body=`<div class="fields">${f('sp','Classes attended')}${f('sh','Total classes held')}${f('target','Target attendance (%)')}</div><button onclick="studentRun('attendance')">Calculate</button><div class="result" id="studentOut">Your result will appear here.</div><p class="note">This is an estimate. Follow your institution's attendance rules.</p>`;
+ } else if(id==='planner'){
+  title='Study Planner';
+  body=`<div class="fields">${f('subject','Subject','text','e.g. Mathematics')}${f('minutes','Study time (minutes)')}${f('breakmins','Break time (minutes)')}</div><button onclick="studentRun('planner')">Create plan</button><div class="result" id="studentOut">Your plan will appear here.</div>`;
+ } else {
+  title='Scholarship Checklist';
+  body=`<p>Before applying, check the official scholarship notice and portal for the exact requirements. Common items may include:</p><ul><li>Current school or college details</li><li>Previous marksheet or academic record</li><li>Bank account details, if requested by the official scheme</li><li>Income or residence documents, only if required</li><li>Application ID and a copy of the submitted form</li><li>Deadline and eligibility conditions</li></ul><p class="note">Requirements vary by scholarship. Never share OTPs, passwords or bank PINs. Use only the official government or institution website.</p>`;
+ }
+ document.getElementById('panelTitle').textContent=title;
+ document.getElementById('panelBody').innerHTML=body;
+ document.getElementById('closeBtn').textContent='Close';
+ document.getElementById('panel').classList.add('active');
+ document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function studentRun(id){
+ const out=document.getElementById('studentOut');
+ const v=x=>Number(document.getElementById(x).value);
+ if(id==='marks'){
+  let a=v('sm'),b=v('st');
+  if(a<0||b<=0||a>b){out.textContent='Enter valid marks. Obtained marks cannot exceed total marks.';return;}
+  out.textContent='Percentage: '+(a/b*100).toFixed(2)+'%';
+ } else if(id==='attendance'){
+  let a=v('sp'),b=v('sh'),t=v('target');
+  if(a<0||b<=0||a>b||t<=0||t>100){out.textContent='Enter valid attendance values and a target from 1 to 100%.';return;}
+  let current=a/b*100;
+  if(current>=t){out.textContent='Current attendance: '+current.toFixed(2)+'%. You have already reached your target.';return;}
+  let needed=Math.ceil((t*b-a)/(1-t/100));
+  out.textContent='Current attendance: '+current.toFixed(2)+'%. Attend approximately '+needed+' consecutive classes to reach '+t+'% (assuming no further absences).';
+ } else if(id==='planner'){
+  let subject=document.getElementById('subject').value.trim(),m=v('minutes'),br=v('breakmins');
+  if(!subject||m<=0||br<0){out.textContent='Enter a subject, positive study time and non-negative break time.';return;}
+  out.textContent='Study '+subject+' for '+m+' minutes, then take a '+br+' minute break. Finish by reviewing your notes and writing down 3 key points.';
+ }
+}
+
 function applyLanguage(){let t=labels[lang];document.getElementById('headline').textContent=t.headline;document.getElementById('tagline').textContent=t.tagline;document.getElementById('search').placeholder=t.search;document.getElementById('searchBtn').textContent=lang==='hi'?'खोजें':lang==='te'?'వెతకండి':'Search';document.getElementById('toolsTitle').textContent=t.tools;document.getElementById('toolsSub').textContent=t.sub;document.getElementById('aboutTitle').textContent=t.about;document.getElementById('aboutSub').textContent=t.aboutSub;document.getElementById('contactTitle').textContent=t.contact;document.getElementById('contactSub').textContent=t.contactSub;document.getElementById('langBtn').textContent=lang==='en'?'हिंदी':lang==='hi'?'తెలుగు':'English';document.querySelectorAll('nav a').forEach(a=>a.textContent=a.dataset[lang]);renderCards()}
 document.getElementById('langBtn').onclick=()=>{lang=lang==='en'?'hi':lang==='hi'?'te':'en';applyLanguage()};
 function search(){let q=document.getElementById('search').value.toLowerCase().trim(),count=0;document.querySelectorAll('.card').forEach(c=>{let ok=!q||c.dataset.key.includes(q);c.classList.toggle('hidden',!ok);if(ok)count++});document.getElementById('toolCount').textContent=count+' tools'}
